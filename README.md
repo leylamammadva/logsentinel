@@ -2,9 +2,9 @@
 
 **LLM-assisted security log triage with evidence you can verify.**
 
-[![tests](https://github.com/leylamammadva/ai-projects/actions/workflows/log-analyzer-tests.yml/badge.svg)](https://github.com/leylamammadva/ai-projects/actions/workflows/log-analyzer-tests.yml)
+[![tests](https://github.com/leylamammadva/logsentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/leylamammadva/logsentinel/actions/workflows/tests.yml)
 ![Python 3.11-3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 LogSentinel reads a log file and returns a structured first-pass triage: a short summary, then a list of findings ranked by severity. Every finding quotes the exact log line it is based on, so an analyst can check it against the source in seconds.
 
@@ -140,8 +140,8 @@ An applicability assessment for a financial services SOC, with risks and next st
 Requires Python 3.11+ and a [Google AI Studio](https://aistudio.google.com/) API key.
 
 ```bash
-git clone https://github.com/leylamammadva/ai-projects.git
-cd ai-projects/log-analyzer
+git clone https://github.com/leylamammadva/logsentinel.git
+cd logsentinel
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -181,7 +181,7 @@ ruff check .
 ## Project structure
 
 ```
-log-analyzer/
+logsentinel/
 ├── app.py                 Streamlit UI
 ├── analyzer/
 │   ├── analysis.py        prompt, structured output, grounding check
@@ -202,4 +202,4 @@ log-analyzer/
 
 ## License
 
-[MIT](../LICENSE)
+[MIT](LICENSE)

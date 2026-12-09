@@ -1,6 +1,6 @@
 """Compare models on the same sample logs, with repeated runs to measure consistency.
 
-Run from the log-analyzer folder:   python -m analyzer.compare
+Run from the repository root:   python -m analyzer.compare
 Settings in .env:
 COMPARE_MODELS=gemini-2.5-flash,gemini-3.5-flash-lite   (use model names that exist for your API key)
 COMPARE_RUNS=5     how many times each log is analyzed per model

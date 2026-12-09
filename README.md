@@ -5,10 +5,13 @@
 [![tests](https://github.com/leylamammadva/logsentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/leylamammadva/logsentinel/actions/workflows/tests.yml)
 ![Python 3.11-3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://logsentinel-demo.streamlit.app/)
 
 LogSentinel reads a log file and returns a structured first-pass triage: a short summary, then a list of findings ranked by severity. Every finding quotes the exact log line it is based on, so an analyst can check it against the source in seconds.
 
 It treats the log as untrusted input and the LLM as a third party: sensitive values are pseudonymized before anything leaves the machine, the prompt is hardened against injection, and every quoted line is checked against the original log.
+
+**[▶ Try the live demo](https://logsentinel-demo.streamlit.app/)**: pick a synthetic sample log and enter your own free [Gemini API key](https://aistudio.google.com/apikey). The facts panel works without a key.
 
 > LogSentinel is an analyst assistant, not an automated decision maker. Every finding must be verified.
 

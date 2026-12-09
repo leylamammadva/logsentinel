@@ -1,5 +1,6 @@
 import hashlib
 import os
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -13,13 +14,17 @@ from analyzer.redact import redact, restore
 from analyzer.safety import MAX_FILE_CHARS, MAX_PARTS, detect_injection_attempt, prepare_log
 
 PREVIEW_CHARS = 20_000
+SAMPLES = Path(__file__).parent / "sample_logs"
 
 load_dotenv()
 
 st.set_page_config(page_title="LogSentinel", page_icon="🛡️")
 st.title("🛡️ LogSentinel")
 st.caption("LLM-assisted security log triage with evidence you can verify")
-st.write("Upload a log file to get a first-pass triage. Every finding quotes its log line: always verify it yourself.")
+st.write(
+    "Pick a sample or upload a log file to get a first-pass triage. "
+    "Every finding quotes its log line: always verify it yourself."
+)
 
 redact_on = st.checkbox("Redact secrets, IP addresses and e-mails before sending to the AI (recommended)", value=True)
 st.caption(
@@ -28,14 +33,31 @@ st.caption(
 )
 
 api_key = os.getenv("GOOGLE_API_KEY", "").strip()
-key_missing = not api_key or api_key == "your-key-here"
-if key_missing:
-    st.error("GOOGLE_API_KEY is not set. Copy .env.example to .env and add your own key, then restart the app.")
+if api_key == "your-key-here":
+    api_key = ""
+if not api_key:
+    # Public demo without a server key: each visitor uses their own key, so nobody spends
+    # someone else's quota. The key lives only in this browser session and is never stored.
+    api_key = st.text_input(
+        "Your Gemini API key",
+        type="password",
+        help="Get one free at https://aistudio.google.com/apikey. Used only for this session, never stored.",
+    ).strip()
+    if not api_key:
+        st.info("Enter a Gemini API key to run the AI analysis. Redaction and facts work without one.")
+key_missing = not api_key
 
-uploaded_file = st.file_uploader("Upload Log File", type=["log", "txt"])
+source = st.radio("Log source", ["Try a sample log", "Upload a file"], horizontal=True)
+if source == "Upload a file":
+    uploaded = st.file_uploader("Upload Log File", type=["log", "txt"])
+    source_name, raw = (uploaded.name, uploaded.read()) if uploaded else (None, None)
+else:
+    samples = sorted(p.name for p in SAMPLES.glob("*.log"))
+    source_name = st.selectbox("Sample log (synthetic)", samples)
+    raw = (SAMPLES / source_name).read_bytes() if source_name else None
 
-if uploaded_file:
-    log_text, truncated = prepare_log(uploaded_file.read())
+if raw is not None:
+    log_text, truncated = prepare_log(raw)
     if truncated:
         st.warning(f"The file is larger than {MAX_FILE_CHARS:,} characters. Only the first part is used.")
 
@@ -80,7 +102,7 @@ if uploaded_file:
         st.session_state["result"] = {
             "key": run_key, "triage": t,
             "meta": {
-                "source_file": uploaded_file.name, "model": model_name,
+                "source_file": source_name, "model": model_name,
                 "redaction": "on" if redact_on else "off", "parts_analyzed": len(t.sent_parts),
             },
         }

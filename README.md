@@ -133,7 +133,7 @@ Weaknesses seen during development:
 - **Facts know a few formats only:** SSH and sudo (syslog), web server access logs (combined format) and common log levels. Other formats get no facts and are analyzed by the model alone.
 - Not intended for production use.
 
-An applicability assessment for a financial services SOC, with risks and next steps, is in [docs/assessment.md](docs/assessment.md).
+An applicability assessment for a financial services SOC, with risks and next steps, is in [docs/assessment.md](docs/assessment.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Getting started
 
@@ -154,7 +154,7 @@ Add your key to `.env` (never commit it), then start the app:
 streamlit run app.py
 ```
 
-Try it with the synthetic logs in [`sample_logs/`](sample_logs/).
+Pick one of the synthetic [sample logs](sample_logs/) in the app or upload your own file. If no key is set in `.env`, the app asks for one and keeps it only for the browser session, so a public deployment never spends the owner's quota.
 
 | Variable | Purpose | Default |
 |---|---|---|

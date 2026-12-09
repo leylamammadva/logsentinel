@@ -1,0 +1,6 @@
+[server]
+# Uploads are capped at 5 million characters anyway; refuse much larger files early.
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

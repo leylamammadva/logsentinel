@@ -32,6 +32,10 @@ It treats the log as untrusted input and the LLM as a third party: sensitive val
 
 ## Demo
 
+![LogSentinel with a sample log: facts computed by code before any API call](docs/images/demo-facts.png)
+
+*The [live demo](https://logsentinel-demo.streamlit.app/) with a sample log. The facts are computed locally, before any API call; the AI analysis needs the visitor's own key.*
+
 Real output for [`sample_logs/brute_force_ssh.log`](sample_logs/brute_force_ssh.log): five failed SSH logins from one external IP, a successful root login, then a `useradd backdoor` via sudo, followed by a routine backup.
 
 > **Summary.** An external IP address performed brute-force SSH logins, successfully authenticated as root after multiple failures, and executed a command to create a new user named backdoor. Routine backup operations completed successfully later in the morning.
